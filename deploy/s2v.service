@@ -1,0 +1,23 @@
+[Unit]
+Description=s2v lyric video web tool
+After=network.target
+
+[Service]
+Type=simple
+User=s2v
+Group=s2v
+WorkingDirectory=/opt/s2v
+EnvironmentFile=/etc/s2v.env
+ExecStart=/opt/s2v/.venv/bin/python s2v_web.py --no-browser --host 127.0.0.1 --port 8765
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/s2v-runs
+Environment=S2V_RUNS_DIR=/var/lib/s2v-runs
+Environment=HF_HOME=/var/lib/s2v-runs/hf-cache
+
+[Install]
+WantedBy=multi-user.target

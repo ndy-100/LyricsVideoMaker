@@ -1,0 +1,10 @@
+faster-whisper>=1.2.0
+lyric-align>=0.4.2
+demucs>=4.1.0
+soundfile>=0.12.1
+numpy>=1.24
+scipy>=1.10
+fugashi>=1.3.0
+unidic-lite>=1.0.8
+zhconv>=1.4.3
+requests>=2.31

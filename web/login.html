@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 歌词视频生成器</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <div class="brand login-brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+      </div>
+      <div>
+        <h1>歌词视频生成器</h1>
+        <p>歌曲 + 歌词，直接出片</p>
+      </div>
+    </div>
+
+    <form class="login-card" id="login-form" autocomplete="off">
+      <p class="login-eyebrow">PRIVATE TOOL</p>
+      <h2>登录后使用</h2>
+      <p class="login-sub">这是私有工具，需要访问密码。登录只代表“可以使用”，不会保存账号或进度。</p>
+
+      <label class="login-field">
+        <span>访问密码</span>
+        <input id="password" type="password" name="password" autocomplete="current-password" autofocus required>
+      </label>
+
+      <button class="run-btn login-submit" id="login-button" type="submit">
+        <span>进入工具</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <p class="login-error" id="login-error" role="alert" hidden></p>
+
+      <p class="login-note">上传的歌曲、歌词、Key、生成中的缓存和成片都不会长期保存；刷新或关闭页面即触发清理。</p>
+    </form>
+
+    <p class="login-foot">s2v · 本地字幕工具</p>
+  </main>
+
+<script>
+"use strict";
+const form = document.getElementById("login-form");
+const input = document.getElementById("password");
+const button = document.getElementById("login-button");
+const error = document.getElementById("login-error");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  error.hidden = true;
+  button.disabled = true;
+  button.querySelector("span").textContent = "验证中…";
+  try {
+    const res = await fetch("api/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({password: input.value}),
+      cache: "no-store",
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "密码错误");
+    location.replace("./");
+  } catch (err) {
+    error.textContent = err.message || "登录失败";
+    error.hidden = false;
+    input.select();
+    button.disabled = false;
+    button.querySelector("span").textContent = "进入工具";
+  }
+});
+
+// 刷新回登录页时不要恢复上一次输入的密码。
+window.addEventListener("pageshow", () => { input.value = ""; input.focus(); });
+</script>
+</body>
+</html>
